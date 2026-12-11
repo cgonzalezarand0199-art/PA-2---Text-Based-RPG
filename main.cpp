@@ -1,20 +1,18 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include "Adventure.h"
+#include "Network.h"
 
 int main(int argc, char* argv[]) {
     // argc counts the words on the command line, including the program name.
-    //   ./adventure bee_movie.txt   ->   argc is 2
-    // argv holds those words.
-    //   argv[0] is "./adventure"    argv[1] is "bee_movie.txt"
+    //   ./network sdsu_network.txt   ->   argc is 2
     if (argc != 2) {
-        std::cout << "Usage: ./adventure <story_file>" << std::endl;
+        std::cout << "Usage: ./network <network_file>" << std::endl;
         return 1;
     }
 
     // ===================== PART 0: runs as-is =====================
-    // Opens the story file named in argv[1] and prints every line.
+    // Opens the network file named in argv[1] and prints every line.
     // Run this first so you know your file is being found.
     // When you start PART 1, comment out this whole block.
 
@@ -29,42 +27,53 @@ int main(int argc, char* argv[]) {
     // }
     // file.close();
 
-    // ===================== PART 1: the game =====================
-    // Uncomment this block once your Scene, StoryTree, and Adventure compile.
+    // ===================== PART 1: the network =====================
+    // Uncomment this block once Graph and Network compile.
     // Do not change it.
 
-    Adventure game;
-    if (!game.load(argv[1])) {
-         return 1;
+    Network network;
+    if (!network.load(argv[1])) {
+        return 1;
     }
-    std::cout << "Story loaded." << std::endl;
+    std::cout << "Network loaded." << std::endl;
 
     std::string choice;
     while (true) {
         std::cout << std::endl;
         std::cout << "==== MENU ====" << std::endl;
-        std::cout << "1. Play" << std::endl;
-        std::cout << "2. Story stats" << std::endl;
-        std::cout << "3. Spoiler guide" << std::endl;
-        std::cout << "4. Greedy vs optimal" << std::endl;
-        std::cout << "5. Quit" << std::endl;
+        std::cout << "1. Degrees of separation" << std::endl;
+        std::cout << "2. Friend suggestions" << std::endl;
+        std::cout << "3. Friend groups" << std::endl;
+        std::cout << "4. Network stats" << std::endl;
+        std::cout << "5. Hash report (extra credit)" << std::endl;
+        std::cout << "6. Quit" << std::endl;
         std::cout << "Choose: ";
         if (!std::getline(std::cin, choice)) {
             break;
         }
         if (choice == "1") {
-            game.play();
+            std::string a;
+            std::string b;
+            std::cout << "First person: ";
+            std::getline(std::cin, a);
+            std::cout << "Second person: ";
+            std::getline(std::cin, b);
+            network.degreesOfSeparation(a, b);
         } else if (choice == "2") {
-            game.printStats();
+            std::string name;
+            std::cout << "Person: ";
+            std::getline(std::cin, name);
+            network.suggestFriends(name);
         } else if (choice == "3") {
-            game.printSpoilers();
+            network.friendGroups();
         } else if (choice == "4") {
-            game.greedyRun();
-            game.optimalRun();
+            network.printStats();
         } else if (choice == "5") {
+            network.hashReport();
+        } else if (choice == "6") {
             break;
         } else {
-            std::cout << "Please type a number from 1 to 5." << std::endl;
+            std::cout << "Please type a number from 1 to 6." << std::endl;
         }
     }
     std::cout << "Goodbye!" << std::endl;
