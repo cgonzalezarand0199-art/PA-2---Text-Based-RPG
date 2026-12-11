@@ -1,0 +1,33 @@
+PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+
+PERSON Cristito Captain of the soccer team
+PERSON Hinata Captain of girls soccer team
+PERSON Peter Member of the science club
+PERSON Barry Member of track
+PERSON Luna Likes to study astronomy
+PERSON Harry Plays basketball after school
+PERSON Hermione Reads story's related to magic
+PERSON Ron Collects trading cards
+PERSON Draco Practices fencing on weekends
+PERSON Cisco Captain of robotics club
+PERSON Caitlin studies
+PERSON Daryl rides motorcycle everywhere he goes
+PERSON Rick Captain of security
+PERSON Shane part of security
+PERSON Carl visited his dad (Rick) job
+
+FRIENDS Cristito Hinata
+FRIENDS Hinata Peter
+FRIENDS Peter Barry
+FRIENDS Barry Luna
+FRIENDS Harry Hermione
+FRIENDS Harry Ron
+FRIENDS Hermione Draco
+FRIENDS Ron Draco
+FRIENDS Cisco Caitlin
+FRIENDS Caitlin Daryl
+FRIENDS Daryl Rick
+FRIENDS Rick Shane
+FRIENDS Shane Carl
+FRIENDS Carl Cisco
+FRIENDS Cisco Harry
